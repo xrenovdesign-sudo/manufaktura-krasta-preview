@@ -381,6 +381,34 @@ button:disabled { cursor: default; opacity: .58; }
     linear-gradient(0deg, var(--night), transparent 18%, transparent 82%, var(--night));
 }
 
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 28px;
+  margin-block-start: 16px;
+}
+
+.text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.text-link, .contact p a {
+  color: var(--bronze);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.catalog-note {
+  color: var(--muted);
+  text-align: center;
+}
+
 .workshop {
   border-block: 1px solid var(--rule);
   background: var(--scene);
@@ -552,6 +580,15 @@ dialog fieldset .button {
   margin-top: 8px;
 }
 
+#catalog-dialog .button:focus-visible { outline-color: var(--paper); }
+#catalog-dialog input { font-size: 16px; }
+
+#catalog-confirmation { margin-block-start: 18px; }
+#catalog-confirmation h3 { font-size: 28px; line-height: 1; }
+#catalog-confirmation-email { overflow-wrap: anywhere; }
+#catalog-confirmation .button { margin-block: 14px 0; }
+#catalog-edit { display: block; }
+
 @media (max-width: 780px) {
   :root { --masthead-space: 55px; }
 
@@ -587,6 +624,7 @@ dialog fieldset .button {
   .hero-switch .switch-controls { gap: 8px; }
   .catalog-window { aspect-ratio: 1.9; }
   .stage-plate { min-height: 280px; }
+  .section-links { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

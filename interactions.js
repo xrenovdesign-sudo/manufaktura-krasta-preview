@@ -76,8 +76,59 @@ for (const [index, button] of stageButtons.entries()) {
 
 for (const opener of document.querySelectorAll('[data-dialog]')) {
   const dialog = document.getElementById(opener.dataset.dialog);
-  opener.addEventListener('click', () => dialog.showModal());
+  if (typeof dialog.showModal !== 'function') continue;
+
+  opener.setAttribute('aria-haspopup', 'dialog');
+  opener.addEventListener('click', (event) => {
+    if (opener.matches('a')) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+    }
+
+    dialog.showModal();
+  });
 }
+
+const catalogDialog = document.querySelector('#catalog-dialog');
+const catalogForm = document.querySelector('#catalog-form');
+const catalogEmail = document.querySelector('#catalog-email');
+const confirmation = document.querySelector('#catalog-confirmation');
+const confirmationTitle = document.querySelector('#catalog-confirmation-title');
+const confirmationEmail = document.querySelector('#catalog-confirmation-email');
+const confirmButton = document.querySelector('#catalog-confirm');
+const catalogResult = document.querySelector('#catalog-result');
+
+function showCatalogForm() {
+  confirmation.hidden = true;
+  catalogForm.hidden = false;
+  confirmButton.hidden = false;
+  catalogResult.hidden = true;
+  confirmationEmail.textContent = '';
+}
+
+catalogForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  confirmationEmail.textContent = catalogEmail.value;
+  catalogForm.hidden = true;
+  confirmation.hidden = false;
+  confirmationTitle.focus();
+});
+
+confirmButton.addEventListener('click', () => {
+  confirmButton.hidden = true;
+  catalogResult.hidden = false;
+  catalogResult.focus();
+});
+
+document.querySelector('#catalog-edit').addEventListener('click', () => {
+  showCatalogForm();
+  catalogEmail.focus();
+});
+
+catalogDialog.addEventListener('close', () => {
+  catalogForm.reset();
+  showCatalogForm();
+});
 
 for (const control of document.querySelectorAll('[data-control]')) {
   control.hidden = false;

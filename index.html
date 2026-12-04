@@ -96,6 +96,11 @@
             </div>
           </article>
         </div>
+        <div class="section-links" id="catalog-request" tabindex="-1">
+          <a class="text-link" href="#catalog-request" data-dialog="catalog-dialog">Получить PDF-каталог</a>
+          <a class="text-link" href="#process">Как изготавливаем партию <span aria-hidden="true">↓</span></a>
+        </div>
+        <noscript><p class="catalog-note">Для просмотра формы включите JavaScript. Отправка PDF пока готовится.</p></noscript>
       </section>
 
       <section class="workshop" id="process" aria-labelledby="process-title">
@@ -108,8 +113,7 @@
               <li><span data-stage-label>Изготовим оснастку</span><button type="button" data-stage="1" aria-controls="stage-tooling" aria-pressed="false" hidden>Изготовим оснастку</button></li>
               <li><span data-stage-label>Изготовим и вышлем партию</span><button type="button" data-stage="2" aria-controls="stage-batch" aria-pressed="false" hidden>Изготовим и вышлем партию</button></li>
             </ol>
-            <button type="button" class="button" data-dialog="catalog-dialog" data-control hidden>Получить каталог</button>
-            <noscript><p>Запрос каталога по почте готовится.</p></noscript>
+            <a class="button" href="#catalog-request" data-dialog="catalog-dialog">Получить PDF-каталог</a>
           </div>
           <div class="stage-gallery">
             <p class="visually-hidden" data-stage-status role="status"></p>
@@ -130,13 +134,16 @@
             </figure>
           </div>
         </div>
+        <div class="frame section-links">
+          <a class="text-link" href="#contact">Обсудить эскиз <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
 
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="frame contact-inner">
           <span class="ornament" aria-hidden="true"></span>
           <h2 id="contact-title">Для тех, кто знает, чего хочет</h2>
-          <p>Пришлите эскиз или фото изделия. Обсудим форму, крепление и тираж.</p>
+          <p>Пришлите эскиз или фото изделия. Обсудим форму, крепление и тираж. Примеры <a href="#products">пуллеров и патчей</a> есть в каталоге.</p>
           <div class="contact-channels" data-control hidden>
             <button type="button" class="channel" data-dialog="max-dialog"><span aria-hidden="true">MAX</span>Написать в MAX</button>
             <button type="button" class="channel" data-dialog="vk-dialog"><span aria-hidden="true">ВК</span>ВКонтакте</button>
@@ -160,15 +167,23 @@
     </footer>
 
     <dialog id="catalog-dialog" aria-labelledby="catalog-dialog-title">
-      <h2 id="catalog-dialog-title">Получить каталог</h2>
-      <p>Введите электронную почту. По ссылке в письме можно будет подтвердить адрес и получить PDF.</p>
-      <fieldset disabled>
-        <label for="catalog-email">Электронная почта</label>
-        <input id="catalog-email" type="email" autocomplete="email">
-        <button class="button" type="button">Получить ссылку для подтверждения</button>
-      </fieldset>
-      <p class="preview-note" data-nosnippet>Отправка каталога готовится.</p>
-      <form method="dialog"><button class="text-button" autofocus>Закрыть</button></form>
+      <h2 id="catalog-dialog-title">Получить PDF-каталог</h2>
+      <p class="preview-note" id="catalog-preview-note">Демо-форма. Укажите пример адреса, чтобы проверить подтверждение. Письма в превью не отправляются.</p>
+      <form method="dialog" id="catalog-form" aria-describedby="catalog-preview-note">
+        <fieldset>
+          <label for="catalog-email">Электронная почта</label>
+          <input id="catalog-email" type="email" required autocomplete="off" placeholder="name@example.com">
+          <button class="button" type="submit">Получить демо-ссылку</button>
+        </fieldset>
+      </form>
+      <div id="catalog-confirmation" hidden>
+        <h3 id="catalog-confirmation-title" tabindex="-1">Подтверждение почты</h3>
+        <p>В рабочей версии ссылка придёт на <strong id="catalog-confirmation-email"></strong>. В демо её можно открыть здесь.</p>
+        <button type="button" class="button" id="catalog-confirm">Подтвердить адрес в демо</button>
+        <p id="catalog-result" tabindex="-1" hidden>Шаг подтверждения пройден. Отправка PDF готовится.</p>
+        <button type="button" class="text-button" id="catalog-edit">Изменить адрес</button>
+      </div>
+      <form method="dialog"><button class="text-button">Закрыть</button></form>
     </dialog>
     <dialog id="max-dialog" aria-labelledby="max-dialog-title">
       <h2 id="max-dialog-title">Написать в MAX</h2>
